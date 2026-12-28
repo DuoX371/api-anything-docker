@@ -11,9 +11,11 @@
 | api-anything | npm, version set in the [Dockerfile](Dockerfile) |
 | Sites | one file each in [sites/](sites) |
 
+Sites included so far. Add your own as described [below](#add-a-site).
+
 | Site | Searches |
 |---|---|
-| `carousell` | Carousell Malaysia listings |
+| `carousell` | Listings on Carousell Malaysia (carousell.com.my). For another country, learn it again from that country's site |
 
 ## Use it
 
@@ -42,6 +44,10 @@ curl http://api-anything:8787/v1/call/carousell/search \
 
 The address is always `/v1/call/<site>/<operation>`. The server only answers to the name `api-anything`; if you call the container something else, change `--public-url` in the Dockerfile.
 
+## Fork it
+
+Forks build and publish their own image, `ghcr.io/<your username>/<repo name>:latest`, with nothing to change. GitHub turns Actions off in new forks, so turn them on in the **Actions** tab, then run **Build image**. Use your own image name in the compose file, and make the package public or log your server in to `ghcr.io`.
+
 ## Add a site
 
 1. On your own computer, teach api-anything the site: `npx api-anything learn --help`.
@@ -51,3 +57,7 @@ The address is always `/v1/call/<site>/<operation>`. The server only answers to 
 Never put a login, cookie or session in this repo or the image: both are public.
 
 If a site's searches start coming back empty, it has probably changed its pages. Learn it again and replace its file. Keep searches few, and check the site's robots.txt and terms: Carousell's robots.txt asks bots not to fetch `/search/`.
+
+## Licence
+
+[MIT](LICENSE). api-anything and Chromium have their own licences.

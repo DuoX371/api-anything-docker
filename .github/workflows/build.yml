@@ -6,14 +6,14 @@ on:
 permissions:
   contents: read
   packages: write
-env:
-  IMAGE: ghcr.io/duox371/api-anything-docker:latest
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: docker build -t "$IMAGE" .
+      - name: Name the image after this repo, so forks publish to their own account
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:latest" >> "$GITHUB_ENV"
+      - run: docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t "$IMAGE" .
       - name: Check that it starts, knows every site and can run Chrome (sends nothing to the sites)
         run: |
           docker run -d --name test --init -e API_ANYTHING_TOKEN=test --shm-size 256m --cap-drop ALL --security-opt no-new-privileges "$IMAGE"

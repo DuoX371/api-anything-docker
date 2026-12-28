@@ -1,5 +1,4 @@
 FROM node:24-bookworm-slim
-LABEL org.opencontainers.image.source=https://github.com/DuoX371/api-anything-docker
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends chromium ca-certificates fonts-liberation \
