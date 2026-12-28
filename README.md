@@ -1,6 +1,6 @@
 # api-anything-docker
 
-[api-anything](https://github.com/goodnight000/api-anything) and Chrome in one Docker image. Other containers, such as n8n, call it over HTTP to search websites, including ones that refuse plain requests and need a real browser.
+[api-anything](https://github.com/goodnight000/api-anything) and Chrome in one Docker image. Your other containers call it over HTTP to search websites, including ones that refuse plain requests and need a real browser.
 
 ## What's inside
 
@@ -50,13 +50,40 @@ Forks build and publish their own image, `ghcr.io/<your username>/<repo name>:la
 
 ## Add a site
 
-1. On your own computer, teach api-anything the site: `npx api-anything learn --help`.
-2. Copy `~/.api-anything/sites/<site>.json` into `sites/`, and check it holds nothing private.
-3. Add it to the table above and push. GitHub builds and publishes the image; redeploy to use it.
+You need [Node.js](https://nodejs.org) and Chrome on your own computer. The example uses quotes.toscrape.com, a site made for practising.
 
-Never put a login, cookie or session in this repo or the image: both are public.
+1. **Teach api-anything the site.** Take the address of the site's search page and put a name in `{ }` where the search word goes. Give it three different words that all have results.
 
-If a site's searches start coming back empty, it has probably changed its pages. Learn it again and replace its file. Keep searches few, and check the site's robots.txt and terms: Carousell's robots.txt asks bots not to fetch `/search/`.
+   ```sh
+   npx -y api-anything@0.12.0 learn "https://quotes.toscrape.com/tag/{tag}/" --site quotes --op search --args tag=love --args2 tag=humor --args3 tag=life
+   ```
+
+   `--site` names the site and `--op` names the action. It prints what it found: check that it has what you want before you go on.
+
+2. **Export it into this repo.** Run this from the repo folder. It refuses to write the file if it finds a live login in it.
+
+   ```sh
+   npx -y api-anything@0.12.0 export quotes --out sites/quotes.json
+   ```
+
+3. **Publish it.** Add the site to the table above, then commit and push. GitHub checks the image and publishes it.
+
+4. **Redeploy your container** so it downloads the new image, then call the site:
+
+   ```sh
+   curl http://api-anything:8787/v1/call/quotes/search \
+     -H "Authorization: Bearer $API_ANYTHING_TOKEN" -H "Content-Type: application/json" \
+     -d '{"args": {"tag": "life"}}'
+   ```
+
+If you turned on sharing when you set up api-anything, it also adds what it learns from public pages to its shared catalog. Set `API_ANYTHING_LOCAL_ONLY=1` first to stop that.
+
+### Good to know
+
+- **Logins:** never put a login, cookie or session in this repo or the image if either is public. Sites that need one won't work with these steps alone.
+- **Works on your computer but not on your server:** some sites block servers more than home connections.
+- **Searches start coming back empty:** the site has probably changed its pages. Learn it again and replace its file.
+- **Be polite:** keep searches few, and check the site's robots.txt and terms. Carousell's robots.txt asks bots not to fetch `/search/`.
 
 ## Licence
 
