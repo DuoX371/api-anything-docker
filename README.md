@@ -9,11 +9,13 @@
 | Node.js 24 on Debian | `node:24-bookworm-slim` |
 | Chromium | Debian packages |
 | api-anything | npm, version set in the [Dockerfile](Dockerfile) |
-| Sites | one file each in [sites/](sites) |
+| Extra sites | one file each in [sites/](sites) |
 
-Sites included so far. Add your own as described [below](#add-a-site).
+api-anything comes with about 200 sites, such as eBay, Amazon and Reddit, and they're all in this image: see [the full list](https://github.com/goodnight000/api-anything/blob/main/docs/REFERENCE.md#bundled-sites). Some need a login or block servers, so try the one you want first.
 
-| Site | Searches |
+The [sites/](sites) folder is only for sites api-anything doesn't come with. Add your own as described [below](#add-a-site).
+
+| Extra site | Searches |
 |---|---|
 | `carousell` | Listings on Carousell Malaysia (carousell.com.my). For another country, learn it again from that country's site |
 
