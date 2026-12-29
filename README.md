@@ -8,7 +8,7 @@
 |---|---|
 | Node.js 24 on Debian | `node:24-bookworm-slim` |
 | Chromium | Debian packages |
-| api-anything | npm, version set in the [Dockerfile](Dockerfile) |
+| api-anything | npm, the newest version each time the image is built |
 | Extra sites | one file each in [sites/](sites) |
 
 api-anything comes with about 200 sites, such as eBay, Amazon and Reddit, and they're all in this image: see [the full list](https://github.com/goodnight000/api-anything/blob/main/docs/REFERENCE.md#bundled-sites). Some need a login or block servers, so try the one you want first.
@@ -57,7 +57,7 @@ You need [Node.js](https://nodejs.org) and Chrome on your own computer. The exam
 1. **Teach api-anything the site.** Take the address of the site's search page and put a name in `{ }` where the search word goes. Give it three different words that all have results.
 
    ```sh
-   npx -y api-anything@0.12.0 learn "https://quotes.toscrape.com/tag/{tag}/" --site quotes --op search --args tag=love --args2 tag=humor --args3 tag=life
+   npx -y api-anything@latest learn "https://quotes.toscrape.com/tag/{tag}/" --site quotes --op search --args tag=love --args2 tag=humor --args3 tag=life
    ```
 
    `--site` names the site and `--op` names the action. It prints what it found: check that it has what you want before you go on.
@@ -65,7 +65,7 @@ You need [Node.js](https://nodejs.org) and Chrome on your own computer. The exam
 2. **Export it into this repo.** Run this from the repo folder. It refuses to write the file if it finds a live login in it.
 
    ```sh
-   npx -y api-anything@0.12.0 export quotes --out sites/quotes.json
+   npx -y api-anything@latest export quotes --out sites/quotes.json
    ```
 
 3. **Publish it.** Add the site to the table above, then commit and push. GitHub checks the image and publishes it.

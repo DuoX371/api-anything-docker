@@ -3,7 +3,7 @@ FROM node:24-bookworm-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends chromium ca-certificates fonts-liberation \
  && rm -rf /var/lib/apt/lists/* \
- && npm install -g api-anything@0.12.0
+ && npm install -g api-anything@latest
 
 COPY --chmod=755 chrome.sh /usr/local/bin/chrome
 ENV API_ANYTHING_BROWSER=/usr/local/bin/chrome API_ANYTHING_LOCAL_ONLY=1 API_ANYTHING_PLAINTEXT=1
