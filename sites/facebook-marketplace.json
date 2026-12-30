@@ -1,0 +1,105 @@
+{
+  "name": "facebook-marketplace",
+  "baseUrl": "https://www.facebook.com",
+  "operations": [
+    {
+      "name": "search",
+      "description": "Search Facebook Marketplace near a city, signed out: the first 24 or so listings. A listing's page is https://www.facebook.com/marketplace/item/<id>",
+      "request": {
+        "method": "GET",
+        "url": "https://www.facebook.com/marketplace/%7Bcity%7D/search?query=%7Bquery%7D",
+        "headers": {
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+          "accept-language": "en-GB,en-US;q=0.9,en;q=0.8",
+          "dpr": "1",
+          "priority": "u=0, i",
+          "sec-ch-prefers-color-scheme": "light",
+          "sec-ch-ua": "\"Google Chrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+          "sec-ch-ua-full-version-list": "\"Google Chrome\";v=\"159.0.8154.113\", \"Not/A)Brand\";v=\"8.0.0.0\", \"Chromium\";v=\"159.0.8154.113\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-model": "\"\"",
+          "sec-ch-ua-platform": "\"Windows\"",
+          "sec-ch-ua-platform-version": "\"10.0\"",
+          "sec-fetch-dest": "document",
+          "sec-fetch-mode": "navigate",
+          "sec-fetch-site": "none",
+          "sec-fetch-user": "?1",
+          "upgrade-insecure-requests": "1",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "viewport-width": "1280"
+        }
+      },
+      "slots": [
+        {
+          "param": "city",
+          "at": [
+            "path:1"
+          ]
+        },
+        {
+          "param": "query",
+          "at": [
+            "query:query"
+          ]
+        }
+      ],
+      "volatile": [],
+      "trigger": {
+        "url": "https://www.facebook.com/marketplace/{city}/search?query={query}"
+      },
+      "match": {
+        "method": "GET",
+        "host": "www.facebook.com",
+        "path": "/marketplace/*/search"
+      },
+      "response": {
+        "format": "embedded",
+        "contentType": "text/html; charset=\"utf-8\"",
+        "extract": "feed_units.edges[*].node.listing",
+        "pick": [
+          "id",
+          "title=marketplace_listing_title",
+          "price=listing_price.formatted_amount",
+          "amount=listing_price.amount",
+          "city=location.reverse_geocode.city",
+          "state=location.reverse_geocode.state",
+          "posted=creation_time",
+          "sold=is_sold",
+          "image=primary_listing_photo.image.uri"
+        ],
+        "embedded": {
+          "regex": "\"vanityPageId\":\"(?!category\")[\\s\\S]*?\"marketplace_search\":(\\{)"
+        }
+      },
+      "params": [
+        {
+          "name": "city",
+          "type": "string",
+          "required": true,
+          "example": "kualalumpur",
+          "description": "The place as in facebook.com/marketplace/<place>/, such as kualalumpur or johorbahru, or its number. One Facebook does not know answers as no results"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "example": "rtx 4070",
+          "description": "Search words"
+        }
+      ],
+      "readOnly": true,
+      "minTier": 1,
+      "learnedLoggedIn": false,
+      "checks": [
+        {
+          "args": {
+            "city": "melbourne",
+            "query": "iphone 15"
+          },
+          "expect": "result",
+          "purpose": "learn_site holdout"
+        }
+      ]
+    }
+  ]
+}

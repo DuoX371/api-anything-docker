@@ -18,6 +18,7 @@ The [sites/](sites) folder is only for sites api-anything doesn't come with. Add
 | Extra site | Searches |
 |---|---|
 | `carousell` | Listings on Carousell Malaysia (carousell.com.my). For another country, learn it again from that country's site |
+| `facebook-marketplace` | Listings on Facebook Marketplace near a `city`, without a login. See [below](#facebook-marketplace) |
 
 ## Use it
 
@@ -45,6 +46,18 @@ curl http://api-anything:8787/v1/call/carousell/search \
 ```
 
 The address is always `/v1/call/<site>/<operation>`. The server only answers to the name `api-anything`; if you call the container something else, change `--public-url` in the Dockerfile.
+
+### Facebook Marketplace
+
+```sh
+curl http://api-anything:8787/v1/call/facebook-marketplace/search \
+  -H "Authorization: Bearer $API_ANYTHING_TOKEN" -H "Content-Type: application/json" \
+  -d '{"args": {"city": "kualalumpur", "query": "rtx 4070"}}'
+```
+
+- **City:** pick your location on Marketplace and copy what comes after `/marketplace/` in the address, such as `kualalumpur`, `johorbahru` or a number. Some names you'd expect don't work, such as `penang`.
+- **Results:** the first 24 or so, including nearby towns and similar items. A listing's page is `https://www.facebook.com/marketplace/item/<id>`.
+- **"No results for these args":** either nothing matched or Facebook doesn't know that city.
 
 ## Fork it
 
@@ -85,7 +98,7 @@ If you turned on sharing when you set up api-anything, it also adds what it lear
 - **Logins:** never put a login, cookie or session in this repo or the image if either is public. Sites that need one won't work with these steps alone.
 - **Works on your computer but not on your server:** some sites block servers more than home connections.
 - **Searches start coming back empty:** the site has probably changed its pages. Learn it again and replace its file.
-- **Be polite:** keep searches few, and check the site's robots.txt and terms. Carousell's robots.txt asks bots not to fetch `/search/`.
+- **Be polite:** keep searches few, and check the site's robots.txt and terms. Carousell's robots.txt asks bots not to fetch `/search/`. Facebook's says automated collection needs its written permission.
 
 ## Licence
 
