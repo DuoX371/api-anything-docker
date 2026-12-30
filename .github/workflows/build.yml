@@ -2,7 +2,11 @@ name: Build image
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', LICENSE]
   workflow_dispatch:
+concurrency:
+  group: publish
+  cancel-in-progress: true
 permissions:
   contents: read
   packages: write
@@ -25,4 +29,7 @@ jobs:
       - name: Publish
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          # Numbered copy to roll back to. Not the commit ID: rebuilding a commit can install a newer api-anything
+          docker tag "$IMAGE" "${IMAGE%latest}$GITHUB_RUN_NUMBER"
+          docker push "${IMAGE%latest}$GITHUB_RUN_NUMBER"
           docker push "$IMAGE"
