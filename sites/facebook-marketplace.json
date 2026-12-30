@@ -1,6 +1,7 @@
 {
   "name": "facebook-marketplace",
   "baseUrl": "https://www.facebook.com",
+  "loginCookies": ["c_user", "xs"],
   "operations": [
     {
       "name": "search",
